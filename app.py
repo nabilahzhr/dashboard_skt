@@ -837,8 +837,10 @@ def style(fig, title, subtitle=None, height=380, right=110):
             for ln in ([sub_p] if "<" in sub_p else wrap_lines(sub_p, 108))
         ]
         n_lines = len(lines_sub)
-        head += (f'<br><span style="font-family:Inter, Arial, sans-serif;font-size:13px;font-weight:400;"')
-                 f"color:{GRAY_DARK}">{'<br>'.join(lines_sub)}</span>")
+        head += (
+    f'<br><span style="font-family:Inter, Arial, sans-serif;font-size:13px;font-weight:400;'
+    f'color:{GRAY_DARK}">{"<br>".join(lines_sub)}</span>'
+)
     top_margin = max(104, 72 + 22 * n_lines)
     fig.update_layout(
         title=dict(text=head, x=0, xanchor="left", y=0.97, yanchor="top", pad=dict(t=14, l=4),
